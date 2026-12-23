@@ -13,7 +13,7 @@ export function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = 
 export const pick = a => a[Math.random() * a.length | 0];
 
 export const Q = {
-  low:    { name: 'Low',    scale: .75, msaa: 0, post: 0, shadow: 1024, shR: 38, treeR: 26, impR: 1100, impPx: 128, grass: 3500,  grassR: 22, bushR: 40,  crop: .35, npc: 7,  cars: 4, env: 1, refl: 0, ao: 0, rays: 0, aniso: 1, det: 0, props: 170, tex: .5 },
+  low:    { name: 'Low',    scale: .85, msaa: 0, post: 0, shadow: 1024, shR: 40, treeR: 30, impR: 1250, impPx: 144, grass: 4500,  grassR: 24, bushR: 44,  crop: .35, npc: 7,  cars: 4, env: 1, refl: 0, ao: 0, rays: 0, aniso: 1, det: 0, props: 190, tex: .5 },
   medium: { name: 'Medium', scale: 1,   msaa: 0, post: 1, shadow: 2048, shR: 55, treeR: 42, impR: 1700, impPx: 192, grass: 11000, grassR: 32, bushR: 70,  crop: .6,  npc: 12, cars: 6, env: 1, refl: 0, ao: 0, rays: 0, aniso: 4, det: 1, props: 260, tex: 1 },
   high:   { name: 'High',   scale: 1,   msaa: 4, post: 1, shadow: 2048, shR: 75, treeR: 60, impR: 3000, impPx: 256, grass: 26000, grassR: 46, bushR: 110, crop: 1,   npc: 18, cars: 8, env: 1, refl: 512, ao: 1, rays: 1, aniso: 8, det: 1, props: 420, tex: 1 },
   ultra:  { name: 'Ultra',  scale: 1,   msaa: 4, post: 1, shadow: 4096, shR: 110, treeR: 88, impR: 4000, impPx: 256, grass: 52000, grassR: 64, bushR: 150, crop: 1,  npc: 24, cars: 10, env: 1, refl: 1024, ao: 1, rays: 1, aniso: 16, det: 1, props: 700, tex: 1 },
