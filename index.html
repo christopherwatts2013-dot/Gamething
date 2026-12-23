@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Clayburn County</title>
-<meta name="claude:search" content="Clayburn County is a realistic open-world game set in the rural hills of the American mid-South. Play as Wade or Dell, drive and drift old trucks, ride horses, shoot, take odd jobs, and deal with townsfolk who remember you. First and third person, with Low to Ultra graphics. A rural western meets crime sandbox.">
+<title>Clayburn County (Copy)</title>
+<meta name="claude:search" content="Clayburn County is a realistic open-world game set in the rural hills of the American mid-South. Play as Wade or Dell, drive and drift old trucks, ride horses, shoot, take odd jobs, and deal with townsfolk who remember you. First and third person, with graphics from Low to Cinematic, and four weathered old towns. A rural western meets crime sandbox.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bevan&family=Zilla+Slab:ital,wght@0,600;0,700;1,600&display=swap">
 <style>
@@ -59,6 +59,7 @@ summary{cursor:pointer;font-weight:600}details p{font-size:15px;color:#d8c9aa;ma
 #fps{position:fixed;left:8px;top:3px;z-index:8;font-size:14px;opacity:.8;pointer-events:none}
 @media(max-width:760px){#mini{width:140px;height:140px;left:14px;bottom:14px}#rings{left:162px;bottom:16px}#sub{bottom:170px;max-width:88vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#menu select{font:inherit;color:var(--cream);background:#1b120b;border:0;padding:7px 12px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -84,12 +85,12 @@ summary{cursor:pointer;font-weight:600}details p{font-size:15px;color:#d8c9aa;ma
   <h1>Clayburn County</h1><p id="st"></p>
   <div class="row"><button id="go">Start</button><button id="neu">New game</button><button id="jobq">Quit this job</button></div>
   <div class="row"><b>Graphics</b><div id="qs"></div><label><input type="checkbox" id="auto">Hold frame rate</label><label><input type="checkbox" id="fpsb">Show fps</label><button id="full">Fullscreen</button></div>
-  <div class="row"><label>Look speed<input type="range" id="sens" min=".3" max="2.5" step=".05"></label><label>Volume<input type="range" id="vol" min="0" max="1" step=".02"></label><label><input type="checkbox" id="inv">Invert look</label></div>
+  <div class="row"><b>Weather</b><select id="wxs" aria-label="Weather"><option value="">Changes on its own</option><option value="clear">Clear</option><option value="fair">Fair</option><option value="cloudy">Overcast</option><option value="rain">Rain</option><option value="storm">Storm</option><option value="fog">Fog</option></select><label>Look speed<input type="range" id="sens" min=".3" max="2.5" step=".05"></label><label>Volume<input type="range" id="vol" min="0" max="1" step=".02"></label><label><input type="checkbox" id="inv">Invert look</label></div>
   <div class="row"><b>Voices</b><span id="vpt">Built-in voices</span><label class="fb"><input type="file" id="vpf" accept=".json" class="vh">Load voice pack</label><button id="vpx" style="display:none">Use built-in</button></div>
   <details open><summary>Controls</summary><div id="keys">
-    <span><kbd>W A S D</kbd>Move, drive, ride</span><span><kbd>Shift</kbd>Sprint, gallop</span><span><kbd>Space</kbd>Jump, handbrake</span><span><kbd>E</kbd>Use, enter, talk</span><span><kbd>Q</kbd>Antagonize</span><span><kbd>Right click</kbd>Aim</span><span><kbd>Left click</kbd>Shoot, punch combo</span><span><kbd>Right click</kbd>Block in a fistfight</span><span><kbd>F</kbd>Kick, <kbd>Space</kbd>dodge</span><span><kbd>E</kbd>Partner grabs him (in a fight)</span><span><kbd>B</kbd>Partner follow or wait</span><span><kbd>1 2 3</kbd>Weapons</span><span><kbd>R</kbd>Reload</span><span><kbd>F</kbd>Steady aim (while aiming)</span><span><kbd>C</kbd>Crouch, <kbd>Z</kbd>walk</span><span><kbd>H</kbd>Whistle, horn</span><span><kbd>N</kbd>Radio, <kbd>L</kbd>lights</span><span><kbd>V</kbd>Camera</span><span><kbd>M</kbd>Map and waypoint</span><span><kbd>Tab</kbd>Swap Wade and Dell</span><span><kbd>P</kbd>Pause</span><span>Xbox controller works too</span>
+    <span><kbd>W A S D</kbd>Move, drive, ride</span><span><kbd>Shift</kbd>Sprint, gallop</span><span><kbd>Space</kbd>Jump, handbrake</span><span><kbd>E</kbd>Use, enter, talk</span><span><kbd>Q</kbd>Antagonize</span><span><kbd>Right click</kbd>Aim</span><span><kbd>Left click</kbd>Shoot, punch combo</span><span><kbd>Right click</kbd>Block in a fistfight</span><span><kbd>F</kbd>Kick, <kbd>Space</kbd>dodge</span><span><kbd>E</kbd>Partner grabs him (in a fight)</span><span><kbd>B</kbd>Partner follow or wait</span><span><kbd>1</kbd>to <kbd style="margin-left:6px">5</kbd>Weapons</span><span><kbd>R</kbd>Reload</span><span><kbd>F</kbd>Steady aim (while aiming)</span><span><kbd>C</kbd>Crouch, <kbd>Z</kbd>walk</span><span><kbd>H</kbd>Whistle, horn</span><span><kbd>N</kbd>Radio, <kbd>L</kbd>lights</span><span><kbd>V</kbd>Camera</span><span><kbd>M</kbd>Map and waypoint</span><span><kbd>Tab</kbd>Swap Wade and Dell</span><span><kbd>P</kbd>Pause</span><span>Xbox controller works too</span>
   </div></details>
-  <details><summary>Credits</summary><p>People and animals: Microsoft Rocketbox (MIT). Trees and leaf textures: ez-tree by Daniel Greenheck (MIT). Farmhouse, truss bridge and water tower: Gazebo models by Nathan Koenig and Open Robotics (CC BY 3.0, retextured and rescaled). Rendering: three.js (MIT). Voices: Kokoro (Apache 2.0). Vehicles, terrain, buildings, weapons and other sound made for this game.</p></details>
+  <details><summary>Credits</summary><p>People and animals: Microsoft Rocketbox (MIT). Trees and leaf textures: ez-tree by Daniel Greenheck (MIT). Farmhouse, truss bridge and water tower: Gazebo models by Nathan Koenig and Open Robotics (CC BY 3.0, retextured and rescaled). Rendering: three.js (MIT). Voices: Kokoro (Apache 2.0). Weathered board, clapboard, brick, stone, rust and blacktop textures: Radek Jedrecki (Dziq) for Red Eclipse, CC BY-SA, recoloured and resized; these versions are shared under the same licence. Vehicles, terrain, buildings, weapons and other sound made for this game.</p></details>
 </div>
 <div id="mapv" style="display:none"><canvas id="big"></canvas><button id="mapx">Close</button><p>Click the map to set a waypoint</p></div>
 <div id="shop"></div><div id="fade"><h2></h2><p></p></div><div id="fps"></div>

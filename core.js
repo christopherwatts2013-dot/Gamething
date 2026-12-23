@@ -13,15 +13,16 @@ export function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = 
 export const pick = a => a[Math.random() * a.length | 0];
 
 export const Q = {
-  low:    { name: 'Low',    scale: .85, msaa: 0, post: 0, shadow: 1024, shR: 40, treeR: 30, impR: 1250, impPx: 144, grass: 4500,  grassR: 24, bushR: 44,  crop: .35, npc: 7,  cars: 4, env: 1, refl: 0, ao: 0, rays: 0, aniso: 1, det: 0, props: 190, tex: .5 },
+  low:    { name: 'Low',    scale: .75, msaa: 0, post: 0, shadow: 1024, shR: 38, treeR: 26, impR: 1100, impPx: 128, grass: 3500,  grassR: 22, bushR: 40,  crop: .35, npc: 7,  cars: 4, env: 1, refl: 0, ao: 0, rays: 0, aniso: 1, det: 0, props: 170, tex: .5 },
   medium: { name: 'Medium', scale: 1,   msaa: 0, post: 1, shadow: 2048, shR: 55, treeR: 42, impR: 1700, impPx: 192, grass: 11000, grassR: 32, bushR: 70,  crop: .6,  npc: 12, cars: 6, env: 1, refl: 0, ao: 0, rays: 0, aniso: 4, det: 1, props: 260, tex: 1 },
-  high:   { name: 'High',   scale: 1,   msaa: 4, post: 1, shadow: 2048, shR: 75, treeR: 60, impR: 3000, impPx: 256, grass: 26000, grassR: 46, bushR: 110, crop: 1,   npc: 18, cars: 8, env: 1, refl: 512, ao: 1, rays: 1, aniso: 8, det: 1, props: 420, tex: 1 },
-  ultra:  { name: 'Ultra',  scale: 1,   msaa: 4, post: 1, shadow: 4096, shR: 110, treeR: 88, impR: 4000, impPx: 256, grass: 52000, grassR: 64, bushR: 150, crop: 1,  npc: 24, cars: 10, env: 1, refl: 1024, ao: 1, rays: 1, aniso: 16, det: 1, props: 700, tex: 1 },
+  high:   { name: 'High',   scale: 1,   msaa: 4, post: 1, shadow: 2048, shR: 75, treeR: 60, impR: 3000, impPx: 256, grass: 26000, grassR: 46, bushR: 110, crop: 1,   npc: 18, cars: 8, env: 1, refl: 512, ao: 1, rays: 1, aniso: 8, det: 1, props: 420, tex: 1, far: 1 },
+  ultra:  { name: 'Ultra',  scale: 1,   msaa: 4, post: 1, shadow: 4096, shR: 110, treeR: 88, impR: 4000, impPx: 256, grass: 52000, grassR: 64, bushR: 150, crop: 1,  npc: 24, cars: 10, env: 1, refl: 1024, ao: 1, rays: 1, aniso: 16, det: 1, props: 700, tex: 1, far: 1, ssr: 1 },
+  cinematic: { name: 'Cinematic', scale: 1, msaa: 4, post: 1, shadow: 4096, shR: 115, treeR: 125, impR: 4500, impPx: 256, grass: 92000, grassR: 82, bushR: 190, crop: 1, npc: 30, cars: 12, env: 1, refl: 1024, ao: 2, rays: 0, aniso: 16, det: 1, props: 900, tex: 1, far: 1, ssr: 1, film: 1 },
 };
 export const G = { q: Q.medium, qn: 'medium', t: 0, dt: 0, time: 17.1, day: 1, tick: [], wind: .5, wet: 0, paused: true };
 
 export const U = { // uniforms shared by every material
-  uTime: { value: 0 }, uSunDir: { value: V3(0, 1, 0) }, uSunCol: { value: V3(1, 1, 1) }, uFogCol: { value: V3(.6, .7, .8) }, uFogSun: { value: V3(1, .8, .6) }, uWind: { value: .5 }, uSkyAmb: { value: V3(.3, .4, .5) },
+  uTime: { value: 0 }, uSunDir: { value: V3(0, 1, 0) }, uSunCol: { value: V3(1, 1, 1) }, uFogCol: { value: V3(.6, .7, .8) }, uFogSun: { value: V3(1, .8, .6) }, uWind: { value: .5 }, uSkyAmb: { value: V3(.3, .4, .5) }, uWet: { value: 0 }, uRain: { value: 0 },
 };
 export const FOGFN = `
 uniform vec3 uFogCol,uFogSun,uSunDir;
@@ -39,7 +40,7 @@ for (const k of ['meshstandard', 'meshphysical', 'meshbasic', 'meshlambert', 'po
 }
 for (const k in THREE.ShaderLib) { const L = THREE.ShaderLib[k]; if (L.fragmentShader && L.fragmentShader.includes('fog_fragment') && L.fragmentShader.includes('tonemapping')) L.fragmentShader = L.fragmentShader.replace('#include <fog_fragment>', '').replace('#include <tonemapping_fragment>', '#include <fog_fragment>\n#include <tonemapping_fragment>'); }
 THREE.Material.prototype.onBeforeCompile = function (s) { Object.assign(s.uniforms, U); };
-export function hook(mat, key, fn) { mat.onBeforeCompile = s => { Object.assign(s.uniforms, U); fn(s); }; mat.customProgramCacheKey = () => key; return mat; }
+export function hook(mat, key, fn) { mat.onBeforeCompile = s => { Object.assign(s.uniforms, U); fn(s); }; mat.customProgramCacheKey = typeof key === 'function' ? key : () => key; return mat; }
 
 /* ---------- assets ---------- */
 const gl = new GLTFLoader(), tl = new THREE.TextureLoader();

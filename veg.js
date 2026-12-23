@@ -1,5 +1,5 @@
 // Forest (3D trees near, baked impostors far), understory, GPU grass, crops
-import { THREE, G, A, U, V3, tex, glb, hook, hTer, splatAt, addCol, nearRoad, rng, clamp, FOGFN } from './core.js';
+import { THREE, G, A, U, V3, tex, glb, hook, hTer, ground, splatAt, addCol, nearRoad, rng, clamp, FOGFN } from './core.js';
 const SP = [ // species: glb, height, trunk radius, leaf uv cell (x,y), bark, tint
   { n: 'oak', r: .5, c: [0, 0], b: 'oak' }, { n: 'oak2', r: .42, c: [0, 0], b: 'oak' }, { n: 'maple', r: .4, c: [1, 0], b: 'oak' }, { n: 'poplar', r: .32, c: [0, 1], b: 'oak' }, { n: 'pine', r: .34, c: [1, 1], b: 'pine' }, { n: 'young', r: .13, c: [1, 0], b: 'oak' }, { n: 'bush1', r: 0, c: [1, 0] }];
 const GR = 32, grid = new Map(); let near = [], bushI, impMat, lastX = 1e9, lastZ = 1e9, sizes = [], trees = [], scn;
@@ -30,6 +30,7 @@ vec4 iw=vec4(0,0,0,1);\n#ifdef USE_INSTANCING\niw=instanceMatrix*iw;\n#endif\n${
     else if (s.forest > .02 && R() < .16) put(X, Z, 6, .7 + R() * 1.1, 0);
     else if (s.field === 0 && s.wear < .1 && R() < .0055) { const nr = nearRoad(X, Z, 13); if (!nr && !A.map.sites.some(q => q.r && Math.hypot(q.x - X, q.z - Z) < q.r + 3)) put(X, Z, R() < .5 ? 0 : 1, .9 + R() * .35, 0); }
     else if (s.shore > 3 && s.shore < 11 && s.wear < .1 && R() < .2) { const nr = nearRoad(X, Z, 10); if (!nr) put(X, Z, R() < .5 ? 6 : 2, .6 + R() * .5, 0); } }
+  for (const [x, z, sp, sc] of A.map.trees || []) { const t = put(x, z, sp, sc, 0); t.y = Math.max(t.y, ground(x, z, 1e3) - .1); }
   // yard shade trees by the houses
   for (const s of m.sites) if (/house|farm|cabin|ranch/.test(s.n)) for (let i = 0; i < 2; i++) { const a = R() * 6.28, d = s.r + 4 + R() * 4, X = s.x + Math.cos(a) * d, Z = s.z + Math.sin(a) * d; if (!nearRoad(X, Z, 9) && splatAt(X, Z).field === 0) put(X, Z, R() < .6 ? 0 : 2, .75 + R() * .3, 0); }
   G.treeN = n; G.trees = trees;
