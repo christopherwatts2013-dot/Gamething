@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clayburn County</title>
+<meta name="claude:search" content="Clayburn County is a realistic open-world game set in the rural hills of the American mid-South. Play as Wade or Dell, drive and drift old trucks, ride horses, shoot, take odd jobs, and deal with townsfolk who remember you. First and third person, with Low to Ultra graphics. A rural western meets crime sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Bevan&family=Zilla+Slab:ital,wght@0,600;0,700;1,600&display=swap">
+<style>
+:root{--cream:#f6ecd6;--ink:#1b120b;--gold:#f2c14a;--red:#c23a25}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#17110b;color:var(--cream);font:500 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;user-select:none}
+#view,#view canvas{position:fixed;inset:0;width:100%!important;height:100%!important;display:block}
+h1,h2{font-family:Bevan,"Zilla Slab",Georgia,serif;font-weight:400;line-height:1.02}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;gap:18px;text-align:center;background:linear-gradient(#2b3b46,#8a5d3a 62%,#2a1a0f 62.3%,#17110b)}
+#load h1{font-size:clamp(40px,8vw,92px)}
+#load i{display:block;height:4px;background:#0006;overflow:hidden}
+#bar{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 0;transition:transform .3s}
+#menu{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding:clamp(18px,4vw,56px);gap:clamp(9px,2vh,18px);background:linear-gradient(90deg,#120b06d9,#120b0640 58%,transparent);overflow:auto}
+#menu h1{font-size:clamp(38px,min(8.4vw,13vh),112px);margin-top:auto;text-shadow:0 3px 26px #0009}
+#menu .row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+#go,#neu,#jobq,#mapx{font-weight:700;font-size:23px;padding:11px 28px;background:var(--cream);color:var(--ink)}
+#go:hover,#neu:hover,#jobq:hover,#mapx:hover{background:var(--gold);color:var(--ink)}
+#neu,#jobq{background:#0007;color:var(--cream)}
+#qs{display:flex;flex-wrap:wrap}
+#qs button{padding:8px 17px;background:#0008;font-weight:600}
+#qs button.on{background:var(--cream);color:var(--ink)}
+#qs button:hover:not(.on){background:#000b}
+#menu label{display:flex;gap:9px;align-items:center;min-height:36px}
+#menu input[type=range]{width:120px;accent-color:var(--gold)}
+#menu input[type=checkbox]{width:19px;height:19px;accent-color:var(--gold)}
+#full{padding:7px 14px;background:#0008}
+#keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px 22px;max-width:900px;font-size:17px;color:#e9dcc0}
+kbd{font:700 15px "Barlow Condensed",sans-serif;background:var(--cream);color:var(--ink);padding:1px 7px;margin-right:7px;border-radius:3px}
+summary{cursor:pointer;font-weight:600}details p{font-size:15px;color:#d8c9aa;max-width:900px;margin-top:8px}
+#hud{position:fixed;inset:0;z-index:3;pointer-events:none;text-shadow:0 1px 5px #000b}
+#mini{position:absolute;left:26px;bottom:26px;width:210px;height:210px;border-radius:50%;box-shadow:0 0 0 4px #1b120bcc,0 6px 24px #0007}
+#rings{position:absolute;left:248px;bottom:30px;display:grid;gap:9px}
+.rg{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#1b120be0 56%,transparent 58%),conic-gradient(var(--c) calc(var(--v,1)*360deg),#0008 0)}
+.rg svg{width:19px;height:19px;fill:var(--cream)}.rg.low{animation:p .6s infinite alternate}@keyframes p{to{filter:brightness(1.9)}}
+#tr{position:absolute;right:28px;top:22px;text-align:right;font-weight:700}
+#cash{font-size:33px;line-height:1}#bty{color:#ff9b7d;font-size:20px}#clk{font-size:18px;font-weight:600;opacity:.9}
+#heat{height:28px;margin-top:5px}#heat i{display:inline-block;width:23px;height:26px;margin-left:5px;background:var(--gold);clip-path:polygon(50% 0,94% 14%,90% 62%,50% 100%,10% 62%,6% 14%);animation:b .5s infinite alternate}#heat.lost i{opacity:.4}@keyframes b{to{background:var(--red)}}
+#br{position:absolute;right:28px;bottom:26px;text-align:right;font-weight:600}
+#wpn{font-size:20px}#amo b{font-size:36px;line-height:1}
+#spd{font-weight:700}#mph{font-size:56px;line-height:.9}#gear{font-size:24px;margin-left:8px;color:var(--gold)}#spd u{display:block;height:4px;background:#0008;margin-top:5px}#chp{display:block;height:100%;background:var(--cream)}
+#obj{position:absolute;left:28px;top:22px;max-width:min(420px,48vw);font-size:22px;font-weight:600;opacity:0;white-space:pre-wrap}#obj.on{opacity:1}#obj.on::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--gold);margin-right:9px}
+#sub{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);max-width:min(680px,60vw);text-align:center;font-size:23px;font-weight:600;opacity:0;transition:opacity .25s}#sub.on{opacity:1}#sub b{color:var(--gold)}
+#pr{position:absolute;right:28px;bottom:128px;display:grid;gap:7px;justify-items:end;font-size:21px;font-weight:600}
+#toast{position:absolute;left:28px;top:112px;max-width:330px;display:grid;padding:9px 15px;background:#1b120bd0;border-radius:3px;opacity:0;transform:translateX(-14px);transition:.25s}#toast.on{opacity:1;transform:none}#toast b{font-size:22px}#toast span{color:#e2d3b2}#toast.bad b{color:#ff9b7d}#toast.good b{color:var(--gold)}
+#ch{position:absolute;left:50%;top:50%;opacity:0;color:#fff;--s:6px}#ch.on{opacity:.95}#ch.hot{color:#ff5a40}#ch i{position:absolute;background:currentColor;box-shadow:0 0 2px #000}#ch i:nth-child(1){width:4px;height:4px;margin:-2px;border-radius:50%}#ch i:nth-child(2),#ch i:nth-child(3){width:9px;height:2px;top:-1px}#ch i:nth-child(2){left:var(--s)}#ch i:nth-child(3){right:var(--s)}#ch i:nth-child(4){width:2px;height:9px;left:-1px;top:var(--s)}
+#hm{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;opacity:0;background:linear-gradient(45deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,#fff 47% 53%,transparent 53%);mask:radial-gradient(transparent 6px,#000 7px)}
+#tc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding-bottom:26vh;opacity:0;transition:opacity .6s}#tc.on{opacity:1}#tc h2{font-size:clamp(38px,6vw,78px)}#tc p{font-size:25px;font-weight:600}
+#fade{position:fixed;inset:0;z-index:7;background:#0d0805;display:grid;place-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .9s}#fade.on{opacity:1}#fade h2{font-size:clamp(44px,9vw,120px);color:#e9dcc0}#fade p{font-size:24px}
+#shop{position:fixed;right:0;top:0;bottom:0;width:min(400px,100vw);z-index:6;display:none;flex-direction:column;gap:7px;padding:32px 26px;background:#1b120bf2;overflow:auto}#shop.on{display:flex}#shop h2{font-size:34px}#shop p{margin-bottom:10px;color:var(--gold);font-weight:700}#shop button{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;background:#3a2818;text-align:left;font-size:20px}#shop button:hover:enabled{background:var(--cream);color:var(--ink)}#shop button:disabled{opacity:.45;cursor:default}#shop .x{margin-top:auto;background:var(--cream);color:var(--ink);justify-content:center;font-weight:700}
+#mapv{position:fixed;inset:0;z-index:6;background:#6d8a90}#big{width:100%;height:100%;display:block;cursor:crosshair}#mapx{position:absolute;right:24px;top:22px}#mapv p{position:absolute;left:24px;top:22px;background:#1b120bd0;padding:7px 13px}
+#fps{position:fixed;left:8px;top:3px;z-index:8;font-size:14px;opacity:.8;pointer-events:none}
+@media(max-width:760px){#mini{width:140px;height:140px;left:14px;bottom:14px}#rings{left:162px;bottom:16px}#sub{bottom:170px;max-width:88vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="load"><h1>Clayburn County</h1><i><span id="bar"></span></i><p id="ld">Loading</p></div>
+<div id="view"></div>
+<div id="hud" style="display:none">
+  <div id="obj"></div><div id="toast"></div>
+  <div id="tr"><div id="cash">$0</div><div id="clk"></div><div id="bty"></div><div id="heat"></div></div>
+  <canvas id="mini" width="420" height="420" style="--k:1"></canvas>
+  <div id="rings">
+    <div class="rg" id="re" style="--c:#d9a441"><svg viewBox="0 0 24 24"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 110-8 4 4 0 010 8z"/></svg></div>
+    <div class="rg" id="rs" style="--c:#6fa3b8"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+    <div class="rg" id="rh" style="--c:#c8452f"><svg viewBox="0 0 24 24"><path d="M12 21S3 15 3 8.500A4.700 4.700 0 0112 6a4.700 4.700 0 019 2.500C21 15 12 21 12 21z"/></svg></div>
+  </div>
+  <div id="pr"></div>
+  <div id="br"><div id="wpn"></div><div id="amo"></div><div id="spd" style="display:none"><span id="mph">0</span> mph<span id="gear"></span><u><span id="chp"></span></u></div></div>
+  <div id="ch"><i></i><i></i><i></i><i></i></div><div id="hm"></div>
+  <div id="tc"><h2></h2><p></p></div>
+  <div id="sub"></div>
+</div>
+<div id="menu" style="display:none">
+  <h1>Clayburn County</h1><p id="st"></p>
+  <div class="row"><button id="go">Start</button><button id="neu">New game</button><button id="jobq">Quit this job</button></div>
+  <div class="row"><b>Graphics</b><div id="qs"></div><label><input type="checkbox" id="auto">Hold frame rate</label><label><input type="checkbox" id="fpsb">Show fps</label><button id="full">Fullscreen</button></div>
+  <div class="row"><label>Look speed<input type="range" id="sens" min=".3" max="2.5" step=".05"></label><label>Volume<input type="range" id="vol" min="0" max="1" step=".02"></label><label><input type="checkbox" id="inv">Invert look</label></div>
+  <details open><summary>Controls</summary><div id="keys">
+    <span><kbd>W A S D</kbd>Move, drive, ride</span><span><kbd>Shift</kbd>Sprint, gallop</span><span><kbd>Space</kbd>Jump, handbrake</span><span><kbd>E</kbd>Use, enter, talk</span><span><kbd>Q</kbd>Antagonize</span><span><kbd>Right click</kbd>Aim</span><span><kbd>Left click</kbd>Shoot, punch</span><span><kbd>1 2 3</kbd>Weapons</span><span><kbd>R</kbd>Reload</span><span><kbd>F</kbd>Steady aim (while aiming)</span><span><kbd>C</kbd>Crouch, <kbd>Z</kbd>walk</span><span><kbd>H</kbd>Whistle, horn</span><span><kbd>N</kbd>Radio, <kbd>L</kbd>lights</span><span><kbd>V</kbd>Camera</span><span><kbd>M</kbd>Map and waypoint</span><span><kbd>Tab</kbd>Swap Wade and Dell</span><span><kbd>P</kbd>Pause</span><span>Xbox controller works too</span>
+  </div></details>
+  <details><summary>Credits</summary><p>People and animals: Microsoft Rocketbox (MIT). Trees and leaf textures: ez-tree by Daniel Greenheck (MIT). Farmhouse, truss bridge and water tower: Gazebo models by Nathan Koenig and Open Robotics (CC BY 3.0, retextured and rescaled). Rendering: three.js (MIT). Vehicles, terrain, buildings, weapons and sound made for this game.</p></details>
+</div>
+<div id="mapv" style="display:none"><canvas id="big"></canvas><button id="mapx">Close</button><p>Click the map to set a waypoint</p></div>
+<div id="shop"></div><div id="fade"><h2></h2><p></p></div><div id="fps"></div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
